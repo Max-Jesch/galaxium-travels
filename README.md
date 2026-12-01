@@ -171,6 +171,13 @@ Seeded automatically on first start:
 
 Each class has independent seat counters. A sold-out class doesn't block bookings in other classes.
 
+## Multi-leg itineraries
+
+- `GET /itineraries/search` — Search for connecting flight routes between an origin and destination for a given date.
+- `POST /itineraries` — Hold all flight legs of an itinerary in an all-or-nothing operation.
+- `POST /itineraries/{itinerary_id}/confirm` — Confirm all held legs of an itinerary into completed bookings.
+- `GET /users/{user_id}/itineraries` — List all itineraries for a user, ordered from newest to oldest.
+
 ## MCP tools (AI agent API)
 
 The backend exposes six tools at `/mcp`:
