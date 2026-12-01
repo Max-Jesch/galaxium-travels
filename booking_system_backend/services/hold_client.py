@@ -63,6 +63,15 @@ class HttpHoldClient:
         self._post(f"/api/v1/holds/{hold_id}/release")
 
 
+_hold_client: HttpHoldClient | None = None
+
+
 def get_hold_client() -> HoldClient:
-    """FastAPI dependency; tests override it with tests.fakes.FakeHoldClient."""
-    return HttpHoldClient(os.getenv("JAVA_SERVICE_URL", "http://localhost:8080"))
+    """FastAPI dependency; tests override it with tests.fakes.FakeHoldClient.
+
+    Returns a single shared client so the underlying httpx connection pool is reused.
+    """
+    global _hold_client
+    if _hold_client is None:
+        _hold_client = HttpHoldClient(os.getenv("JAVA_SERVICE_URL", "http://localhost:8080"))
+    return _hold_client

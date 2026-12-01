@@ -9,9 +9,9 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from itertools import pairwise
 
+from constants import MAX_LEGS
 from models import Flight
 
-MAX_LEGS = 3
 MIN_LAYOVER = timedelta(hours=2)
 MAX_LAYOVER = timedelta(hours=72)
 MAX_RESULTS = 10
